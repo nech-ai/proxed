@@ -113,7 +113,7 @@ const Section = forwardRef<HTMLElement, SectionProps>(
 			className,
 			align,
 			noBorder,
-			fadeIn = true,
+			fadeIn = false,
 			skipInitialAnimation = false,
 			...props
 		},

@@ -1,10 +1,8 @@
 import { cn } from "@proxed/ui/lib/utils";
 import { Geist, Geist_Mono } from "next/font/google";
-import PlausibleProvider from "next-plausible";
 import type { Viewport } from "next";
 import "@proxed/ui/globals.css";
-import { generateMetadata, jsonLd } from "@/lib/metadata";
-import { AnalyticsProvider } from "@proxed/analytics/client";
+import { generateMetadata } from "@/lib/metadata";
 
 export const metadata = generateMetadata();
 
@@ -23,13 +21,13 @@ export const viewport: Viewport = {
 const sansFont = Geist({
 	subsets: ["latin"],
 	weight: ["400", "500", "600", "700"],
-	variable: "--font-sans",
+	variable: "--font-geist-sans",
 });
 
 const monoFont = Geist_Mono({
 	subsets: ["latin"],
 	weight: ["400", "500", "600", "700"],
-	variable: "--font-mono",
+	variable: "--font-geist-mono",
 });
 
 export default function RootLayout({
@@ -39,25 +37,14 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en" suppressHydrationWarning>
-			<head>
-				<PlausibleProvider domain="proxed.ai" />
-				<script
-					type="application/ld+json"
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: known good
-					dangerouslySetInnerHTML={{
-						__html: JSON.stringify(jsonLd),
-					}}
-				/>
-			</head>
 			<body
 				className={cn(
-					"min-h-screen bg-black text-white antialiased",
+					"min-h-screen bg-background font-sans text-foreground antialiased",
 					sansFont.variable,
 					monoFont.variable,
 				)}
 			>
 				{children}
-				<AnalyticsProvider />
 			</body>
 		</html>
 	);

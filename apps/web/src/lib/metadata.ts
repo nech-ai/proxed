@@ -1,5 +1,8 @@
-import { SITE_COPY } from "@proxed/utils/lib/site";
 import type { Metadata } from "next";
+
+export const CLOSED_TITLE = "Proxed has closed";
+export const CLOSED_DESCRIPTION =
+	"The hosted service is shut down. There is no sign-in, and new registrations are closed.";
 
 interface GenerateMetadataProps {
 	title?: string;
@@ -19,14 +22,14 @@ export function generateMetadata({
 	const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://proxed.ai";
 	const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 	const fullUrl = `${baseUrl}${normalizedPath}`;
-	const pageTitle = title || SITE_COPY.marketingCtaTitle;
-	const pageDescription = description || SITE_COPY.marketingCtaDescription;
+	const pageTitle = title || CLOSED_TITLE;
+	const pageDescription = description || CLOSED_DESCRIPTION;
 
 	return {
 		metadataBase: new URL(baseUrl),
 		title: {
 			absolute: pageTitle,
-			default: SITE_COPY.marketingCtaTitle,
+			default: CLOSED_TITLE,
 			template: "%s | Proxed",
 		},
 		applicationName: "Proxed",

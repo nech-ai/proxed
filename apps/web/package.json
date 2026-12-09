@@ -13,7 +13,6 @@
 	},
 	"dependencies": {
 		"@proxed/ui": "workspace:*",
-		"@proxed/utils": "workspace:*",
 		"framer-motion": "^12.23.26",
 		"next": "^16.1.1",
 		"react": "19.2.3",

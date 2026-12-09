@@ -1,7 +1,7 @@
 import { SiteFooter } from "@/components/site-footer";
-import { SITE_COPY } from "@proxed/utils/lib/site";
+import { CLOSED_DESCRIPTION, CLOSED_TITLE } from "@/lib/metadata";
 
-const GITHUB_URL = "https://github.com/nech-ai/proxed";
+const ARCHIVED_SOURCE_URL = "https://github.com/vahaah/proxed";
 
 export function PivotPage() {
 	return (
@@ -11,16 +11,16 @@ export function PivotPage() {
 					Proxed
 				</p>
 				<h1 className="mt-6 text-balance text-4xl font-medium tracking-tight md:text-5xl">
-					{SITE_COPY.marketingCtaTitle}
+					{CLOSED_TITLE}
 				</h1>
 				<p className="mt-6 text-balance text-lg text-muted-foreground">
-					{SITE_COPY.marketingCtaDescription}
+					{CLOSED_DESCRIPTION}
 				</p>
 				<a
-					href={GITHUB_URL}
+					href={ARCHIVED_SOURCE_URL}
 					className="mt-10 text-sm font-medium underline underline-offset-4"
 				>
-					GitHub
+					Source code (archived)
 				</a>
 			</main>
 			<SiteFooter />

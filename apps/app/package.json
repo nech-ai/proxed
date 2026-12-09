@@ -61,6 +61,8 @@
 		"react-dom": "19.2.3",
 		"react-dropzone": "^14.3.8",
 		"react-hook-form": "^7.69.0",
+		"react-hotkeys-hook": "^5.2.1",
+		"react-intersection-observer": "^10.0.0",
 		"react-markdown": "^10.1.0",
 		"react-syntax-highlighter": "^16.1.0",
 		"remark-gfm": "^4.0.1",
